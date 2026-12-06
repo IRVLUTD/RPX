@@ -101,6 +101,15 @@ def main() -> None:
         [sys.executable, str(ROOT / "tools/docs/check_links.py"), str(api_output)],
         check=True,
     )
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "tools/docs/build_llms_txt.py"),
+            "--output",
+            str(api_output),
+        ],
+        check=True,
+    )
     for name in [
         "index.html",
         "metrics/index.html",
@@ -122,6 +131,9 @@ def main() -> None:
         "rpx_benchmark/adapters.html",
         "rpx_benchmark/metrics/registry.html",
         "rpx_benchmark/tasks/registry.html",
+        "llms.txt",
+        "llms-full.txt",
+        "getting-started/index.md",
     ]:
         if not (api_output / name).is_file():
             raise RuntimeError(f"Documentation build missing {name}")

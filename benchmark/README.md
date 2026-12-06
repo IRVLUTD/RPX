@@ -206,13 +206,16 @@ The tests never download checkpoints. Real-model checks run through the per-imag
 
 ```bibtex
 @misc{rpx2026,
-  title  = {Same Scene, Different Story: Evaluating Robot Perception Across
-            Scene Phases in the Wild},
-  author = {{Jishnu Jaykumar P} and Kadosh, Itay and Vijayakumar, Narendhiran and
-            Kamath, Srinanditha and Allu, Sai Haneesh and Rangappa, Govind Tyagi and
-            Maheshwari, Animesh and Wang, Jikai and Xiang, Yu},
-  year   = {2026},
-  note   = {Dataset: \url{https://huggingface.co/datasets/IRVLUTD/RPX}}
+  title         = {Same Scene, Different Story: Evaluating Robot Perception Across
+                   Scene Phases in the Wild},
+  author        = {{Jishnu Jaykumar P} and Kadosh, Itay and Vijayakumar, Narendhiran and
+                   Kamath, Srinanditha and Allu, Sai Haneesh and Rangappa, Govind Tyagi and
+                   Maheshwari, Animesh and Wang, Jikai and Xiang, Yu},
+  year          = {2026},
+  eprint        = {2611.38184},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.38184}
 }
 ```
 

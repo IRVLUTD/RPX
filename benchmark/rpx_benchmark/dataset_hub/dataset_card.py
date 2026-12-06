@@ -295,11 +295,16 @@ download_for_task(
 
 ```bibtex
 @misc{{rpx2026,
-    title  = {{RPX: Robot Perception X — A real-world RGB-D benchmark for
-              embodied perception}},
-    author = {{IRVL UT Dallas}},
-    year   = 2026,
-    url    = {{https://huggingface.co/datasets/{spec.repo_id}}},
+  title         = {{Same Scene, Different Story: Evaluating Robot Perception Across
+                   Scene Phases in the Wild}},
+  author        = {{{{Jishnu Jaykumar P}} and Kadosh, Itay and Vijayakumar, Narendhiran and
+                   Kamath, Srinanditha and Allu, Sai Haneesh and Rangappa, Govind Tyagi and
+                   Maheshwari, Animesh and Wang, Jikai and Xiang, Yu}},
+  year          = {{2026}},
+  eprint        = {{2611.38184}},
+  archivePrefix = {{arXiv}},
+  primaryClass  = {{cs.RO}},
+  url           = {{https://arxiv.org/abs/2611.38184}}
 }}
 ```
 

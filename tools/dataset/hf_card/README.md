@@ -90,6 +90,7 @@ configs:
 Govind Tyagi Rangappa<sup>1</sup>, Animesh Maheshwari<sup>1</sup>, Jikai Wang<sup>1</sup>, Yu Xiang<sup>1</sup>**<br>
 <sub><sup>1</sup>UT Dallas &nbsp; <sup>2</sup>UF &nbsp; <sup>3</sup>IIIT Hyderabad &nbsp; <sup>4</sup>UT Austin &nbsp; \*Equal contribution</sub>
 
+[Paper (arXiv:2611.38184)](https://arxiv.org/abs/2611.38184) |
 [Toolkit docs](https://irvlutd.github.io/RPX/toolkit-docs/) |
 [Code](https://github.com/IRVLUTD/RPX) |
 [PyPI](https://pypi.org/project/rpx-benchmark/) |
@@ -99,6 +100,10 @@ Govind Tyagi Rangappa<sup>1</sup>, Animesh Maheshwari<sup>1</sup>, Jikai Wang<su
 </div>
 
 ![RPX overview: today each perception task is benchmarked on its own data; RPX captures every real-world scene four ways (Clutter, Interaction, Clean and an egocentric view) and scores six tasks on them with two diagnostics, phase robustness and worst-phase quality; 100 multi-object scenes, 70 single objects scanned in 360 degrees, and a D435 RGB-D, T265 stereo and pose, and GoPro egocentric rig with masks and object questionnaires](https://huggingface.co/datasets/IRVLUTD/RPX/resolve/main/assets/rpx-overview.webp)
+
+**RPX (Robot Perception X; "Same Scene, Different Story") is a real-world RGB-D benchmark for robot perception under scene change:
+100 scenes captured before, during and after manipulation, scoring 49 models on six tasks (image depth, video
+depth, object tracking, relative camera pose, VQA and in-context VQA).**
 
 A robot's workspace changes as it works: a table starts cluttered, a hand rearranges it, and it ends clean.
 RPX records the same real scenes before, during and after manipulation with robot sensors, and scores six
@@ -117,6 +122,44 @@ across tasks, prompting modes and input modalities on the same scenes, and no ev
 𝒥<sub>min</sub> ≥ 0.75 and Φ ≥ 0.86.
 
 ![What RPX reveals: the same scene in Clutter, Interaction, Clean and egocentric views, with mean quality per view for video depth, tracking and VQA dropping when hands enter; a map of all 65 evaluations by worst-phase quality and phase robustness with none in the golden zone](https://huggingface.co/datasets/IRVLUTD/RPX/resolve/main/assets/rpx-findings.webp)
+
+## What RPX found
+
+Short answers from the paper, by task. Φ is phase robustness (1 = unaffected by scene change), 𝒥<sub>min</sub>
+is worst-phase quality.
+
+- **Do depth models such as Depth Anything 3, Metric3D V2 or VGGT degrade mid-manipulation?** Yes. Every image
+  and video depth model changes significantly across phases (p < 0.001). At 0.3–1.0 m, the range where a robot
+  grasps, video-depth error is 2–4× higher during Interaction than in Clutter. Best worst phase: Metric3D V2 for
+  image depth (𝒥<sub>min</sub> = 0.71), VGGT for video depth (𝒥<sub>min</sub> = 0.70, also the most robust,
+  Φ = 0.77).
+- **Do trackers such as SAM 2 keep object identity when a hand moves things?** Not fully. Every tracker
+  degrades significantly, and the damage is specific to Interaction: identity switches grow 5–11×, and trackers
+  recover once the hand leaves. SAM 2 Long has the best worst phase (𝒥<sub>min</sub> = 0.96); open-vocabulary
+  GSAM2 is the most stable (Φ = 0.75).
+- **Does relative camera pose suffer when the scene is rearranged?** Barely. Between Clutter and Clean no model
+  changes significantly (Φ = 0.86–0.97), so quality alone ranks the models; DA3 leads (𝒥<sub>min</sub> = 0.38).
+- **Can VLMs ground objects in changing scenes?** Poorly. 20 of 24 VLM evaluations change significantly across
+  phases. The best worst phase is 0.57 for regular grounding and 0.23 for in-context grounding (Qwen3-VL 8B), and
+  the strongest VLMs are also the most phase-sensitive. A high Φ for a VLM often means it is near the floor in
+  every phase, so read 𝒥<sub>min</sub> first.
+- **Does a static leaderboard pick the right model?** Not reliably. Rankings change from task to task and between
+  prompting modes on identical scenes, and none of the 65 evaluations reaches both 𝒥<sub>min</sub> ≥ 0.75 and
+  Φ ≥ 0.86.
+
+## When to use RPX
+
+- **Robustness to scene change.** You want to know whether a depth, tracking, pose or VQA model still works
+  after objects are moved, occluded by hands, or removed, not just on a static snapshot.
+- **Worst-case quality.** You need to know how good a model is in its weakest scene phase (𝒥<sub>min</sub>),
+  not only its average.
+- **One scene set, many tasks.** You want to compare perception models across tasks and input modalities on
+  identical real scenes, indoor and outdoor.
+- **Egocentric vs. robot view.** You want the same interaction seen from a robot-mounted RGB-D rig and a
+  head-mounted camera.
+
+RPX evaluates perception. It contains no robot action or policy labels, so it is not a dataset for training
+manipulation policies.
 
 ## Tasks
 
@@ -166,6 +209,9 @@ other tasks work the same way; the [toolkit docs](https://irvlutd.github.io/RPX/
 list each task's download name, adapter and runner. The toolkit pins a dataset commit by default
 (`rpx.DEFAULT_REVISION`), so two runs read identical data. There is no need to download the whole 237 GB
 repository for one task.
+
+Avoid `snapshot_download("IRVLUTD/RPX")`: it fetches the whole 237 GB repository. Use the toolkit's
+`download_split` as above, or load a named config as below.
 
 To browse the data without the toolkit:
 
@@ -281,15 +327,21 @@ ground truth to the model.
 
 ```bibtex
 @misc{rpx2026,
-  title  = {Same Scene, Different Story: Evaluating Robot Perception Across
-            Scene Phases in the Wild},
-  author = {{Jishnu Jaykumar P} and Kadosh, Itay and Vijayakumar, Narendhiran and
-            Kamath, Srinanditha and Allu, Sai Haneesh and Rangappa, Govind Tyagi and
-            Maheshwari, Animesh and Wang, Jikai and Xiang, Yu},
-  year   = {2026},
-  note   = {Dataset: \url{https://huggingface.co/datasets/IRVLUTD/RPX}}
+  title         = {Same Scene, Different Story: Evaluating Robot Perception Across
+                   Scene Phases in the Wild},
+  author        = {{Jishnu Jaykumar P} and Kadosh, Itay and Vijayakumar, Narendhiran and
+                   Kamath, Srinanditha and Allu, Sai Haneesh and Rangappa, Govind Tyagi and
+                   Maheshwari, Animesh and Wang, Jikai and Xiang, Yu},
+  year          = {2026},
+  eprint        = {2611.38184},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2611.38184}
 }
 ```
+
+If you use the data or toolkit, please cite the paper above (not only this page), so the citation is
+counted for the paper on Google Scholar and Semantic Scholar.
 
 ## License
 
