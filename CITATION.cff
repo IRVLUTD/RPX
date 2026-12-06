@@ -42,3 +42,41 @@ keywords:
   - object tracking
   - camera pose
   - visual question answering
+preferred-citation:
+  type: article
+  title: "Same Scene, Different Story: Evaluating Robot Perception Across Scene Phases in the Wild"
+  authors:
+    - given-names: Jishnu Jaykumar
+      family-names: P
+      affiliation: The University of Texas at Dallas
+    - given-names: Itay
+      family-names: Kadosh
+      affiliation: University of Florida
+    - given-names: Narendhiran
+      family-names: Vijayakumar
+      affiliation: IIIT Hyderabad
+    - given-names: Srinanditha
+      family-names: Kamath
+      affiliation: The University of Texas at Austin
+    - given-names: Sai Haneesh
+      family-names: Allu
+      affiliation: The University of Texas at Dallas
+    - given-names: Govind Tyagi
+      family-names: Rangappa
+      affiliation: The University of Texas at Dallas
+    - given-names: Animesh
+      family-names: Maheshwari
+      affiliation: The University of Texas at Dallas
+    - given-names: Jikai
+      family-names: Wang
+      affiliation: The University of Texas at Dallas
+    - given-names: Yu
+      family-names: Xiang
+      affiliation: The University of Texas at Dallas
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.38184"
+      description: arXiv identifier
+  url: "https://arxiv.org/abs/2611.38184"
