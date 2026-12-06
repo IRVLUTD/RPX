@@ -102,7 +102,12 @@ def main() -> None:
         check=True,
     )
     subprocess.run(
-        [sys.executable, str(ROOT / "tools/docs/build_llms_txt.py"), "--output", str(api_output)],
+        [
+            sys.executable,
+            str(ROOT / "tools/docs/build_llms_txt.py"),
+            "--output",
+            str(api_output),
+        ],
         check=True,
     )
     for name in [

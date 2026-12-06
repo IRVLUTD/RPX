@@ -47,8 +47,9 @@ def page_dir(md_path: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True,
-                        help="built toolkit-docs directory")
+    parser.add_argument(
+        "--output", type=Path, required=True, help="built toolkit-docs directory"
+    )
     args = parser.parse_args()
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
     docs_dir = ROOT / config["docs_dir"]
