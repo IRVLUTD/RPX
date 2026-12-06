@@ -43,7 +43,7 @@ from rpx_benchmark.loader import RPXDataset  # noqa: E402
 def _png_bytes(arr: np.ndarray, mode: str) -> bytes:
     """Encode a numpy array as a PNG byte blob (mode e.g. 'RGB', 'I;16', 'I')."""
     if mode == "I;16":
-        im = PILImage.fromarray(arr.astype(np.uint16), mode="I;16")
+        im = PILImage.fromarray(arr.astype(np.uint16))
     else:
         im = PILImage.fromarray(arr, mode=mode)
     buf = io.BytesIO()
@@ -93,7 +93,7 @@ def test_row_to_sample_depth() -> None:
         "difficulty": Difficulty.HARD.value,
         "rgb": PILImage.fromarray(rgb),
         "camera_pose": _identity_pose_flat(),
-        "depth": PILImage.fromarray(depth_mm.astype(np.uint16), mode="I;16"),
+        "depth": PILImage.fromarray(depth_mm.astype(np.uint16)),
     }
     sample = row_to_sample(row, TaskType.MONOCULAR_DEPTH)
     assert isinstance(sample, Sample)

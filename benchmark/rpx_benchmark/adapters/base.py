@@ -220,7 +220,7 @@ class _NumpyDepthOutput:
         if depth.shape != target_hw:
             from PIL import Image
 
-            pil = Image.fromarray(depth, mode="F")
+            pil = Image.fromarray(depth.astype(np.float32, copy=False))
             pil = pil.resize((target_hw[1], target_hw[0]), Image.BILINEAR)
             depth = np.asarray(pil, dtype=np.float32)
         return DepthPrediction(depth_map=depth)
@@ -287,7 +287,7 @@ class _NumpyVideoDepthOutput:
                 (target_t, target_h, target_w), dtype=np.float32
             )
             for t in range(target_t):
-                pil = Image.fromarray(depth_seq[t], mode="F")
+                pil = Image.fromarray(depth_seq[t].astype(np.float32, copy=False))
                 pil = pil.resize((target_w, target_h), Image.BILINEAR)
                 resized[t] = np.asarray(pil, dtype=np.float32)
             depth_seq = resized
@@ -440,7 +440,7 @@ class _NumpyMaskOutput:
         if mask.shape != target_hw:
             from PIL import Image
 
-            pil = Image.fromarray(mask.astype(np.int32), mode="I")
+            pil = Image.fromarray(mask.astype(np.int32))
             pil = pil.resize((target_hw[1], target_hw[0]), Image.NEAREST)
             mask = np.asarray(pil, dtype=np.int32)
         return SegmentationPrediction(mask=mask)

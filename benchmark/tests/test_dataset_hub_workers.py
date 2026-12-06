@@ -87,7 +87,7 @@ def test_recompress_png_one_preserves_uint16_depth(tmp_path: Path):
     src = tmp_path / "depth.png"
     dst = tmp_path / "out_depth.png"
     depth = np.full((16, 16), 1234, dtype=np.uint16)
-    Image.fromarray(depth, mode="I;16").save(src)
+    Image.fromarray(depth).save(src)
 
     out, before, after, err = _recompress_png_one(
         str(src), str(dst), verify=True, png_compress_level=9

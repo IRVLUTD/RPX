@@ -187,7 +187,7 @@ class BatchedSegmentationBenchmarkModel(BatchedTaskBenchmarkModel):
         target_hw = np.asarray(sample.rgb).shape[:2]
         if mask.shape != target_hw:
             # Nearest-neighbour preserves integer IDs.
-            img = Image.fromarray(mask.astype(np.int32), mode="I")
+            img = Image.fromarray(mask.astype(np.int32))
             img = img.resize((target_hw[1], target_hw[0]), Image.NEAREST)
             mask = np.asarray(img, dtype=np.int32)
         return SegmentationPrediction(mask=mask.astype(np.int32))
@@ -209,7 +209,7 @@ class BatchedSegmentationBenchmarkModel(BatchedTaskBenchmarkModel):
         out = self._save_dir / str(scene) / str(phase) / f"{frame}.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         # 16-bit PNG preserves up to 65 K instance ids; sufficient for SAM2.
-        Image.fromarray(np.asarray(model_output, dtype=np.uint16), mode="I;16").save(out)
+        Image.fromarray(np.asarray(model_output, dtype=np.uint16)).save(out)
 
 
 class BatchedRelativePoseBenchmarkModel(BatchedTaskBenchmarkModel):

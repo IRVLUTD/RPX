@@ -117,7 +117,7 @@ def test_d1v_dataset_iteration_yields_video_sample(tmp_path):
         d.mkdir()
     for i in range(4):
         Image.fromarray(np.full((8, 8, 3), i * 20, np.uint8)).save(rgb_dir / f"{i:05d}.png")
-        Image.fromarray(np.full((8, 8), 1234 + i, np.uint16), mode="I;16").save(
+        Image.fromarray(np.full((8, 8), 1234 + i, np.uint16)).save(
             depth_dir / f"{i:05d}.png"
         )
         np.savez(
@@ -159,7 +159,6 @@ def test_d1v_dataset_uses_strict_paper_depth_mask(tmp_path):
     Image.fromarray(np.zeros((1, 4, 3), np.uint8)).save(tmp_path / "rgb" / "00000.png")
     Image.fromarray(
         np.asarray([[300, 301, 4999, 5000]], dtype=np.uint16),
-        mode="I;16",
     ).save(tmp_path / "depth" / "00000.png")
     group = {
         "scene_id": "scene_mask",
@@ -183,7 +182,7 @@ def test_missing_optional_poses_do_not_break_rgbd_clip(tmp_path):
     (tmp_path / "rgb").mkdir()
     (tmp_path / "depth").mkdir()
     Image.fromarray(np.zeros((2, 2, 3), np.uint8)).save(tmp_path / "rgb" / "00000.png")
-    Image.fromarray(np.full((2, 2), 1000, np.uint16), mode="I;16").save(
+    Image.fromarray(np.full((2, 2), 1000, np.uint16)).save(
         tmp_path / "depth" / "00000.png"
     )
     group = {
@@ -212,7 +211,7 @@ def test_d1v_dataset_frame_budget_with_stride(tmp_path):
         d.mkdir()
     for i in range(10):
         Image.fromarray(np.zeros((4, 4, 3), np.uint8)).save(rgb_dir / f"{i:05d}.png")
-        Image.fromarray(np.full((4, 4), 1, np.uint16), mode="I;16").save(depth_dir / f"{i:05d}.png")
+        Image.fromarray(np.full((4, 4), 1, np.uint16)).save(depth_dir / f"{i:05d}.png")
         np.savez(
             pose_dir / f"{i:05d}.npz",
             position=np.array([float(i), 0.0, 0.0]),
@@ -251,7 +250,7 @@ def test_d1v_dataset_from_manifest_round_trip(tmp_path):
     (tmp_path / "depth").mkdir()
     for i in range(2):
         Image.fromarray(np.zeros((4, 4, 3), np.uint8)).save(tmp_path / "rgb" / f"{i:05d}.png")
-        Image.fromarray(np.full((4, 4), 1, np.uint16), mode="I;16").save(
+        Image.fromarray(np.full((4, 4), 1, np.uint16)).save(
             tmp_path / "depth" / f"{i:05d}.png"
         )
 
