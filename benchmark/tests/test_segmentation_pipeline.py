@@ -42,7 +42,7 @@ def synthetic_seg_dataset(tmp_path: Path) -> rpx.RPXDataset:
             mask = np.zeros((20, 30), dtype=np.int32)
             mask[2:10, 2:10] = 1
             mask[12:18, 18:26] = 2
-            Image.fromarray(mask.astype(np.int32), mode="I").save(pdir / "mask" / f"{frame}.png")
+            Image.fromarray(mask.astype(np.uint16)).save(pdir / "mask" / f"{frame}.png")
             samples.append(
                 {
                     "id": f"scene_000_{phase_name}_{frame}",

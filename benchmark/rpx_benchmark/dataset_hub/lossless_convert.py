@@ -264,9 +264,12 @@ def _convert_webp_one(
             src.load()
             mode = src.mode
             src_arr = np.asarray(src)
+            # Re-save a copy of the decoded image rather than rebuilding it with
+            # fromarray(arr, mode=...), which Pillow 13 rejects for some modes.
+            src_img = src.copy()
         before_b = src_path.stat().st_size
         dst_path.parent.mkdir(parents=True, exist_ok=True)
-        Image.fromarray(src_arr, mode=mode).save(
+        src_img.save(
             dst_path,
             format="WEBP",
             lossless=True,
